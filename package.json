@@ -1,0 +1,13 @@
+{
+  "name": "kanzulilm-cms",
+  "version": "1.0.0",
+  "description": "Kanz ul Ilm - Static Islamic education site with Decap CMS, built with Eleventy",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "debug": "DEBUG=Eleventy* eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}

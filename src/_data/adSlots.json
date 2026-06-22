@@ -1,0 +1,19 @@
+{
+  "header_leaderboard": {
+    "enabled": false,
+    "slot_id": "REPLACE_WITH_ADSENSE_SLOT_ID"
+  },
+  "sidebar_sticky": {
+    "enabled": false,
+    "slot_id": "REPLACE_WITH_ADSENSE_SLOT_ID"
+  },
+  "in_content_1": {
+    "enabled": false,
+    "slot_id": "REPLACE_WITH_ADSENSE_SLOT_ID"
+  },
+  "in_content_2": {
+    "enabled": false,
+    "slot_id": "REPLACE_WITH_ADSENSE_SLOT_ID"
+  },
+  "adsense_client_id": "REPLACE_WITH_ca-pub-XXXXXXXXXXXXXXXX"
+}

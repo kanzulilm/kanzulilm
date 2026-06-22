@@ -1,0 +1,7 @@
+[
+  { "key": "tafsir", "en": "Tafsir", "ur": "تفسیر" },
+  { "key": "hadith", "en": "Hadith", "ur": "حدیث" },
+  { "key": "fiqh", "en": "Fiqh", "ur": "فقہ" },
+  { "key": "history", "en": "Islamic History", "ur": "اسلامی تاریخ" },
+  { "key": "research", "en": "Research Articles", "ur": "تحقیقی مقالات" }
+]

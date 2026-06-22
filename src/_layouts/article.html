@@ -1,0 +1,87 @@
+---
+layout: base.html
+permalink: "/articles/{{ page.fileSlug }}/"
+---
+<article class="article">
+  <header class="article__header">
+    <p class="article__category">{{ category }}</p>
+    <h1 class="article__title">{{ title }}</h1>
+    {% if title_ur %}
+      <p class="article__title-ur" lang="ur" dir="rtl">{{ title_ur }}</p>
+    {% endif %}
+    <time class="article__date" datetime="{{ date }}">{{ date }}</time>
+  </header>
+
+  {% if image %}
+    <img class="article__image" src="{{ image }}" alt="{{ title }}" loading="lazy" />
+  {% endif %}
+
+  {% if adSlots.in_content_1.enabled %}
+  <div class="ad-slot ad-slot--in-content">
+    <ins class="adsbygoogle"
+         style="display:block; text-align:center;"
+         data-ad-client="{{ adSlots.adsense_client_id }}"
+         data-ad-slot="{{ adSlots.in_content_1.slot_id }}"
+         data-ad-format="fluid"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  {% endif %}
+
+  <div class="article__body">
+    {{ content | safe }}
+  </div>
+
+  {% if adSlots.in_content_2.enabled %}
+  <div class="ad-slot ad-slot--in-content">
+    <ins class="adsbygoogle"
+         style="display:block; text-align:center;"
+         data-ad-client="{{ adSlots.adsense_client_id }}"
+         data-ad-slot="{{ adSlots.in_content_2.slot_id }}"
+         data-ad-format="fluid"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  {% endif %}
+
+  {% if body_ur %}
+    <div class="article__body article__body--urdu" lang="ur" dir="rtl">
+      {{ body_ur | safe }}
+    </div>
+  {% endif %}
+
+  <aside class="admission-box">
+    <h2 class="admission-box__title">
+      <span class="admission-box__title-en">{{ admissionCta.title_en }}</span>
+      <span class="admission-box__title-ur" lang="ur" dir="rtl">{{ admissionCta.title_ur }}</span>
+    </h2>
+
+    <div class="admission-box__columns">
+      <div class="admission-box__column">
+        <h3>For Children</h3>
+        <ul>
+          {% for course in admissionCta.courses_children %}
+            <li>{{ course }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="admission-box__column">
+        <h3>For Adults</h3>
+        <ul>
+          {% for course in admissionCta.courses_adults %}
+            <li>{{ course }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <a
+      class="admission-box__cta"
+      href="https://wa.me/{{ admissionCta.whatsapp_number }}?text={{ admissionCta.whatsapp_message | urlencode }}"
+      target="_blank"
+      rel="noopener"
+    >
+      Contact us on WhatsApp
+    </a>
+  </aside>
+</article>

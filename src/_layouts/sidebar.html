@@ -1,0 +1,58 @@
+<nav class="sidebar" id="sidebar" aria-label="Article categories">
+  <div class="sidebar__inner">
+
+    <div class="sidebar-search">
+      <input
+        type="search"
+        id="siteSearch"
+        class="sidebar-search__input"
+        placeholder="Search articles..."
+        aria-label="Search articles"
+        autocomplete="off"
+      />
+      <ul id="siteSearchResults" class="sidebar-search__results" hidden></ul>
+    </div>
+
+    {% for cat in categories %}
+      {% set articlesInCategory = collections[cat.key] %}
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-trigger__text">
+            <span class="accordion-trigger__en">{{ cat.en }}</span>
+            <span class="accordion-trigger__ur" lang="ur" dir="rtl">{{ cat.ur }}</span>
+          </span>
+          <span class="accordion-trigger__count">{{ articlesInCategory.length }}</span>
+          <svg class="accordion-trigger__icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="accordion-panel">
+          {% if articlesInCategory.length > 0 %}
+            <ul class="accordion-panel__list">
+              {% for article in articlesInCategory %}
+                <li>
+                  <a href="{{ article.url }}">{{ article.data.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="accordion-panel__empty">No articles published yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+
+    {% if adSlots.sidebar_sticky.enabled %}
+    <div class="ad-slot ad-slot--sidebar-sticky">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="{{ adSlots.adsense_client_id }}"
+           data-ad-slot="{{ adSlots.sidebar_sticky.slot_id }}"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    {% endif %}
+
+  </div>
+</nav>

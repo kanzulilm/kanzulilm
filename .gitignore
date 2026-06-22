@@ -1,0 +1,12 @@
+# Eleventy build output — regenerated on every Cloudflare Pages build
+_site/
+
+# Dependencies — installed fresh on every build via package.json
+node_modules/
+
+# OS / editor junk
+.DS_Store
+*.log
+
+# Wrangler / Cloudflare Worker local state (for oauth-worker later)
+.wrangler/

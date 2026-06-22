@@ -1,0 +1,38 @@
+---
+layout: base.html
+title: "Kanz ul Ilm — Islamic Studies Academy"
+description: "An academic resource for Tafsir, Hadith, Fiqh, Islamic History, and Research Articles."
+---
+<section class="hero">
+  <p class="hero__eyebrow">Est. 2009 &middot; Online Islamic Education Academy</p>
+  <h1 class="hero__title">Kanz ul Ilm</h1>
+  <p class="hero__title-ur" lang="ur" dir="rtl">کنزُ العلم</p>
+  <p class="hero__subtitle">A scholarly resource for Tafsir, Hadith, Fiqh, Islamic History, and original Research Articles.</p>
+</section>
+
+<section class="article-grid">
+  <h2 class="section-heading">Recent Articles</h2>
+
+  {% if collections.articles.length > 0 %}
+    <div class="article-grid__list">
+      {% for article in collections.articles %}
+        <article class="article-card">
+          <p class="article-card__category">{{ article.data.category }}</p>
+          <h3 class="article-card__title">
+            <a href="{{ article.url }}">{{ article.data.title }}</a>
+          </h3>
+          {% if article.data.title_ur %}
+            <p class="article-card__title-ur" lang="ur" dir="rtl">{{ article.data.title_ur }}</p>
+          {% endif %}
+          <time class="article-card__date" datetime="{{ article.data.date }}">{{ article.data.date }}</time>
+          <a class="article-card__readmore" href="{{ article.url }}">
+            <span>Read More</span>
+            <span lang="ur" dir="rtl">مزید پڑھیے</span>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">No articles published yet. New articles will appear here automatically once published through the dashboard.</p>
+  {% endif %}
+</section>

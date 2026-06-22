@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: your-username/kanzulilm-cms   # TODO: replace with your actual GitHub repo path
+  branch: main
+  base_url: https://your-oauth-worker.workers.dev   # TODO: set once the OAuth Worker is deployed
+  auth_endpoint: auth
+
+media_folder: "assets/img"
+public_folder: "/assets/img"
+
+collections:
+  - name: "articles"
+    label: "Articles"
+    folder: "src/content/articles"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "article.html" }
+      - { label: "Title (English)", name: "title", widget: "string" }
+      - { label: "Title (Urdu)", name: "title_ur", widget: "string", required: false }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Tafsir", value: "tafsir" }
+          - { label: "Hadith", value: "hadith" }
+          - { label: "Fiqh", value: "fiqh" }
+          - { label: "Islamic History", value: "history" }
+          - { label: "Research Articles", value: "research" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Body (English)", name: "body", widget: "markdown" }
+      - { label: "Body (Urdu)", name: "body_ur", widget: "markdown", required: false }
